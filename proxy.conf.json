@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://sginicgroup-gama.odoo.com",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "info"
+  }
+}

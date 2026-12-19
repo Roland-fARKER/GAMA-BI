@@ -1,1 +1,228 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root,
+[data-theme="dark"] {
+  --bi-primary: #dc2626;
+  --bi-primary-rgb: 220 38 38;
+  --bi-secondary: #f59e0b;
+  --bi-secondary-rgb: 245 158 11;
+
+  --bi-bg: #090d16;
+  --bi-sidebar: #0c111d;
+  --bi-surface: #101624;
+  --bi-surface-alt: #0b101c;
+  --bi-input: #090d16;
+  --bi-border: rgba(255, 255, 255, 0.08);
+  --bi-border-strong: rgba(255, 255, 255, 0.16);
+  --bi-text: #f1f5f9;
+  --bi-text-muted: #94a3b8;
+  --bi-hover: rgba(255, 255, 255, 0.05);
+  --bi-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  --bi-bg: #f3f5f9;
+  --bi-sidebar: #ffffff;
+  --bi-surface: #ffffff;
+  --bi-surface-alt: #f8fafc;
+  --bi-input: #f8fafc;
+  --bi-border: #e2e8f0;
+  --bi-border-strong: #cbd5e1;
+  --bi-text: #0f172a;
+  --bi-text-muted: #64748b;
+  --bi-hover: #f1f5f9;
+  --bi-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--bi-bg);
+    color: var(--bi-text);
+    @apply antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom Angular host elements default to display:inline, which breaks margin/space-y gaps */
+  bi-card,
+  bi-chart-card,
+  bi-data-table,
+  bi-filter-bar,
+  bi-kpi-card,
+  bi-map-card,
+  bi-pagination,
+  bi-studio-widget,
+  bi-empty-state,
+  bi-skeleton {
+    display: block;
+  }
+
+  bi-select {
+    display: inline-block;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bi-surface-alt);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--bi-border-strong);
+    border-radius: 9999px;
+  }
+}
+
+/* Dynamic white-label brand utilities driven by Odoo res.company */
+.bi-btn-primary {
+  background-color: var(--bi-primary);
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px -4px rgb(var(--bi-primary-rgb) / 0.35);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+.bi-btn-primary:hover {
+  filter: brightness(1.08);
+}
+.bi-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.bi-nav-active {
+  background-color: rgb(var(--bi-primary-rgb) / 0.12);
+  color: var(--bi-text) !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--bi-primary-rgb) / 0.35);
+}
+.bi-nav-active .bi-nav-icon {
+  color: var(--bi-primary);
+}
+
+.bi-brand-text {
+  color: var(--bi-primary);
+}
+.bi-focus:focus {
+  border-color: var(--bi-primary);
+  box-shadow: 0 0 0 2px rgb(var(--bi-primary-rgb) / 0.22);
+  outline: none;
+}
+
+/* Clean semantic surface overrides for Light Mode across all views */
+[data-theme="light"] .bg-\[\#090d16\],
+[data-theme="light"] .bg-\[\#090d16\]\/90 {
+  background-color: var(--bi-bg) !important;
+}
+[data-theme="light"] .bg-\[\#0c111d\],
+[data-theme="light"] .bg-\[\#0c111d\]\/95 {
+  background-color: var(--bi-sidebar) !important;
+}
+[data-theme="light"] .bg-\[\#101624\],
+[data-theme="light"] .bg-\[\#101624\]\/95,
+[data-theme="light"] .bg-\[\#0d1322\],
+[data-theme="light"] .bg-\[\#131b2c\],
+[data-theme="light"] .bg-slate-900\/80,
+[data-theme="light"] .bg-slate-900 {
+  background-color: var(--bi-surface) !important;
+  box-shadow: var(--bi-shadow);
+}
+[data-theme="light"] .bg-\[\#0b101c\],
+[data-theme="light"] .bg-slate-950\/50 {
+  background-color: var(--bi-surface-alt) !important;
+}
+[data-theme="light"] .bg-white\/\[0\.03\],
+[data-theme="light"] .bg-white\/\[0\.04\],
+[data-theme="light"] .bg-white\/\[0\.05\],
+[data-theme="light"] .bg-white\/\[0\.06\] {
+  background-color: #f1f5f9 !important;
+}
+[data-theme="light"] .border-white\/\[0\.06\],
+[data-theme="light"] .border-white\/\[0\.07\],
+[data-theme="light"] .border-white\/\[0\.08\],
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/15,
+[data-theme="light"] .border-slate-800\/90,
+[data-theme="light"] .border-slate-800\/80,
+[data-theme="light"] .border-slate-700 {
+  border-color: var(--bi-border) !important;
+}
+[data-theme="light"] .divide-white\/\[0\.05\] > :not(:first-child),
+[data-theme="light"] .divide-white\/\[0\.06\] > :not(:first-child),
+[data-theme="light"] .divide-white\/\[0\.07\] > :not(:first-child),
+[data-theme="light"] .divide-slate-800\/80 > :not(:first-child),
+[data-theme="light"] .divide-slate-800\/60 > :not(:first-child) {
+  border-color: var(--bi-border) !important;
+}
+[data-theme="light"] .ring-white\/\[0\.05\],
+[data-theme="light"] .ring-white\/\[0\.06\],
+[data-theme="light"] .ring-white\/\[0\.07\],
+[data-theme="light"] .ring-white\/\[0\.08\],
+[data-theme="light"] .ring-white\/10 {
+  --tw-ring-color: var(--bi-border) !important;
+}
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-slate-100,
+[data-theme="light"] .text-slate-200 {
+  color: #0f172a !important;
+}
+[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+[data-theme="light"] .text-slate-400 {
+  color: #64748b !important;
+}
+[data-theme="light"] .hover\:bg-white\/\[0\.03\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.04\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.05\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.06\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.07\]:hover,
+[data-theme="light"] .hover\:bg-slate-800\/50:hover {
+  background-color: #f1f5f9 !important;
+}
+[data-theme="light"] .bi-btn-primary,
+[data-theme="light"] .bi-btn-primary * {
+  color: #ffffff !important;
+}
+[data-theme="light"] .bg-slate-800\/70 {
+  background-color: #e2e8f0 !important;
+}
+
+.leaflet-container {
+  background: var(--bi-surface-alt);
+  font-family: var(--font-sans);
+}
+
+/* Free OpenStreetMap tiles styled into crisp dark mode only when data-theme="dark" */
+[data-theme="dark"] .bi-osm-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(75%);
+}
+
+/* CDK Drag & Drop polish */
+.cdk-drag-preview {
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+  border-radius: 1rem;
+  opacity: 0.96;
+}
+.cdk-drag-placeholder {
+  opacity: 0.25;
+}
+.cdk-drag-animating {
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* TV Wallboard Mode: hide filter chrome, maximize screen density & full-bleed canvas */
+[data-tv="true"] bi-filter-bar,
+[data-tv="true"] .tv-hide {
+  display: none !important;
+}
+[data-tv="true"] bi-kpi-card > div {
+  padding: 0.85rem 1rem !important;
+}
+[data-tv="true"] bi-card header {
+  padding: 0.65rem 1rem !important;
+}
+[data-tv="true"] bi-card > section > div {
+  padding: 0.85rem 1rem !important;
+}
