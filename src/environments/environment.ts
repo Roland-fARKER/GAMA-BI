@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://sginicgroup-gama.odoo.com',
+  apiBaseUrl: '',
   defaultRefreshSeconds: 60,
 };
